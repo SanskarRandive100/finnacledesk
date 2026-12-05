@@ -28,6 +28,27 @@ class GeminiAPIError(Exception):
     """Raised when Gemini still fails after the retries. handler.py turns it into a friendly reply."""
 
 
+@retry(stop=stop_after_attempt(3), wait=wait_exponential(multiplier=1, min=1, max=4))
+def _make_gemini_call(message_text: str, system_instruction: str):
+    """Make a single Gemini API call with retry logic.
+    
+    This helper function is decorated with @retry so tenacity handles the retry attempts.
+    """
+    try:
+        logger.info("Calling Gemini API")
+        client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
+        config = types.GenerateContentConfig(system_instruction=system_instruction)
+        response = client.models.generate_content(
+            model=MODEL_NAME,
+            contents=message_text,
+            config=config
+        )
+        return response
+    except Exception as e:
+        logger.warning(f"Gemini API call failed: {type(e).__name__}")
+        raise
+
+
 # Given: LangSmith records each call as an AI step, with its model, tokens and cost.
 # It reads the token counts from the "usage_metadata" in the dict you return.
 @traceable(run_type="llm", name="gemini_call",
@@ -49,4 +70,38 @@ def call_gemini(message_text: str, system_instruction: str) -> dict:
       usage_metadata (prompt_token_count, candidates_token_count, total_token_count);
     - duration: the seconds the call took, including any retries.
     """
-    raise NotImplementedError("Module 1: fill in call_gemini()")
+    start_time = time.time()
+    
+    try:
+        # Call Gemini with automatic retry handling
+        response = _make_gemini_call(message_text, system_instruction)
+        
+        # Extract reply text
+        reply = response.text if hasattr(response, 'text') and response.text else ""
+        
+        # Extract token counts from usage metadata
+        usage = response.usage_metadata
+        input_tokens = usage.prompt_token_count
+        output_tokens = usage.candidates_token_count
+        total_tokens = usage.total_token_count
+        
+        # Calculate total duration including any retries
+        duration = time.time() - start_time
+        
+        logger.info(f"Gemini call succeeded: {total_tokens} tokens in {duration:.2f}s")
+        
+        return {
+            "reply": reply,
+            "usage_metadata": {
+                "input_tokens": input_tokens,
+                "output_tokens": output_tokens,
+                "total_tokens": total_tokens
+            },
+            "duration": duration
+        }
+        
+    except Exception as e:
+        # All retry attempts exhausted
+        duration = time.time() - start_time
+        logger.error(f"Gemini call failed after 3 attempts in {duration:.2f}s")
+        raise GeminiAPIError("AI service unavailable after 3 attempts")

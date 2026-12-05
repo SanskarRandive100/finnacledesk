@@ -35,11 +35,18 @@ Some answers come from what **you** built, and some from the full FinnacleDesk y
 
 For each question, write two or three sentences in your own words, with one real number or file name from your build.
 
-1.
-2.
+1. FinnacleDesk has three parts: chat UI, FastAPI server, and handler.py. They handle chat requests, generate responses, and manage retries.
+
+2.The system displays only valid rule IDs from the handbook and removes fake citations. Tests confirm that non-existing rules like FIN-099 are never shown as sources.
+
 3.
-4.
-5.
-6.
-7.
+
+4. If Gemini fails, the system retries automatically and displays an error message if it still cannot connect. I tested it using uv run check.py to ensure it doesn't crash.
+
+5. FinnacleDesk uses fake employee data, keeps API keys in .env, and prevents employee impersonation using route-based IDs. The handbook contains fictional rules for training only.
+
+6.The system uses vector search, sets, and exponential backoff for searching rules, checking IDs, and handling API failures. It also uses graphs, state machines, and hashing for secure and controlled operations.
+
+7. The meal limit query was completed quickly at a very low cost. LangSmith showed that most of the response time was spent on Gemini generation, while handbook search took less time.
+
 8.

@@ -67,7 +67,45 @@ def search(question: str) -> List[dict]:
     with rule_id, title, text and source (from the passage's metadata), and score: how close it is,
     from 0 to 1, which is 1 minus the cosine distance Chroma returns.
     """
-    raise NotImplementedError("Module 2: fill in search()")
+    # Convert question to vector
+    embedding = embed_question(question)
+    
+    # Get the Chroma collection
+    collection = open_collection()
+    
+    # Query for closest passages
+    result = collection.query(
+        query_embeddings=[embedding],
+        n_results=TOP_K
+    )
+    
+    # Build passages list
+    passages = []
+    
+    # Check if we have results (Chroma returns lists of lists)
+    if result['ids'] and result['ids'][0]:
+        ids = result['ids'][0]
+        distances = result['distances'][0]
+        metadatas = result['metadatas'][0]
+        
+        # Build passage dicts
+        for i in range(len(ids)):
+            # Calculate score: 1 - distance, clamped to [0, 1]
+            score = max(0.0, min(1.0, 1.0 - distances[i]))
+            
+            passage = {
+                'rule_id': metadatas[i]['rule_id'],
+                'title': metadatas[i]['title'],
+                'text': metadatas[i]['text'],
+                'source': metadatas[i]['source'],
+                'score': score
+            }
+            passages.append(passage)
+        
+        # Sort by score descending (best first)
+        passages.sort(key=lambda p: p['score'], reverse=True)
+    
+    return passages
 
 
 def found_rule_ids(reply: str, passages: List[dict]) -> List[str]:
@@ -76,4 +114,19 @@ def found_rule_ids(reply: str, passages: List[dict]) -> List[str]:
     A rule ID the search didn't find (for example a made-up FIN-099) is never in the list, so the desk
     never shows it as a source.
     """
-    raise NotImplementedError("Module 2: fill in found_rule_ids()")
+    # Extract all rule IDs mentioned in the reply
+    mentioned_ids = RULE_ID.findall(reply)
+    
+    # Build set of IDs that the search actually found
+    passage_ids = {p['rule_id'] for p in passages}
+    
+    # Filter and deduplicate: keep only found IDs in first-mention order
+    result = []
+    seen = set()
+    
+    for rule_id in mentioned_ids:
+        if rule_id in passage_ids and rule_id not in seen:
+            result.append(rule_id)
+            seen.add(rule_id)
+    
+    return result

@@ -52,3 +52,70 @@ def search_handbook(
 
 
 # Module 3a: add the get_my_expense_claims tool below this line.
+
+
+class GetMyExpenseClaimsInput(BaseModel):
+    """The checked input of get_my_expense_claims. No fields: the model can't name an employee."""
+    pass
+
+
+@mcp.tool()
+def get_my_expense_claims(ctx: Context) -> str:
+    """Get the expense claims of the employee who is asking.
+
+    Takes no input. The employee is identified by the system, never by the AI model.
+    Returns: a JSON list of the asker's expense claims, newest first. Each claim has:
+    - claim_id: string (e.g., "EXP-0033")
+    - employee_id: string (e.g., "E017")
+    - expense_date: string in YYYY-MM-DD format (e.g., "2026-12-07")
+    - vendor: string (e.g., "The Bay Leaf")
+    - category: string (e.g., "client_entertainment")
+    - amount: number in rupees (e.g., 4200)
+    - status: string (e.g., "pending", "approved")
+    - decided_by: string or empty (e.g., "AUTO-001" or "")
+    - submitted_on: string in YYYY-MM-DD format (e.g., "2026-12-08")
+    """
+    import csv
+    from pathlib import Path
+    
+    # Step 3: Read the asker from the request meta
+    asker_id = getattr(ctx.request_context.meta, "asker_id", None)
+    
+    # Step 4: If no asker, raise an error
+    if not asker_id:
+        raise ValueError("Unable to identify the asker")
+    
+    # Step 5: Validate the empty input (enforces the schema)
+    GetMyExpenseClaimsInput()
+    
+    # Step 11: Log who called the tool
+    logger.info("get_my_expense_claims called by %s", asker_id)
+    
+    # Step 6: Read the claims CSV
+    claims_file = Path(__file__).parent.parent / "data" / "expense_claims.csv"
+    
+    claims = []
+    with open(claims_file, "r", encoding="utf-8") as f:
+        reader = csv.DictReader(f)
+        for row in reader:
+            # Step 7: Filter by employee_id
+            if row["employee_id"] == asker_id:
+                # Step 9: Convert amount to int
+                claim = {
+                    "claim_id": row["claim_id"],
+                    "employee_id": row["employee_id"],
+                    "expense_date": row["expense_date"],
+                    "vendor": row["vendor"],
+                    "category": row["category"],
+                    "amount": int(row["amount"]),
+                    "status": row["status"],
+                    "decided_by": row["decided_by"],
+                    "submitted_on": row["submitted_on"],
+                }
+                claims.append(claim)
+    
+    # Step 8: Sort by submitted_on descending (newest first)
+    claims.sort(key=lambda c: c["submitted_on"], reverse=True)
+    
+    # Step 10: Return as JSON
+    return json.dumps(claims, ensure_ascii=False)

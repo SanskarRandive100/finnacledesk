@@ -36,17 +36,19 @@ Some answers come from what **you** built, and some from the full FinnacleDesk y
 For each question, write two or three sentences in your own words, with one real number or file name from your build.
 
 1. FinnacleDesk has three parts: chat UI, FastAPI server, and handler.py. They handle chat requests, generate responses, and manage retries.
+  Mod 3a:- It separates chat interface, MCP server, tools, and data files so everyone can perform their own responsibility.
 
 2.The system displays only valid rule IDs from the handbook and removes fake citations. Tests confirm that non-existing rules like FIN-099 are never shown as sources.
 
-3.
+3. Mod 3a:- the agent is not allowed to access data of other employee and this is done by using employee id.
 
 4. If Gemini fails, the system retries automatically and displays an error message if it still cannot connect. I tested it using uv run check.py to ensure it doesn't crash.
 
-5. FinnacleDesk uses fake employee data, keeps API keys in .env, and prevents employee impersonation using route-based IDs. The handbook contains fictional rules for training only.
+5. FinnacleDesk uses fictional employee data and training rules stores API keys securely in .env and prevents employee impersonation through system-provided IDs
+Mod 3a:- The model gets only the required employee claim details to answer queries and this is used  to protect privacy.
 
 6.The system uses vector search, sets, and exponential backoff for searching rules, checking IDs, and handling API failures. It also uses graphs, state machines, and hashing for secure and controlled operations.
 
 7. The meal limit query was completed quickly at a very low cost. LangSmith showed that most of the response time was spent on Gemini generation, while handbook search took less time.
 
-8.
+8.Mod 3a- Build an expense claims tool using Python and MCP.

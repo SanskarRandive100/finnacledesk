@@ -37,20 +37,30 @@ For each question, write two or three sentences in your own words, with one real
 
 1.FinnacleDesk has three parts: chat UI, FastAPI server, and handler.py. They handle chat requests, generate responses, and manage retries.
   
- Mod 3a:- It separates chat interface, MCP server, tools, and data files so everyone can perform their own responsibility.
+ Mod 3a:- It separates chat interface, MCP server, tools, and data files so everyone can perform their own responsibility.  
+  
+Mod 3b: It separates guard, AI agent, tools, and handler so each part has one responsibility making the system secure.
 
 2.The system displays only valid rule IDs from the handbook and removes fake citations. Tests confirm that non-existing rules like FIN-099 are never shown as sources.
 
-3.Mod 3a:- the agent is not allowed to access data of other employee and this is done by using employee id.
+3.Mod 3a:- the agent is not allowed to access data of other employee and this is done by using employee id.  
+  
+Mod 3b: The agent is not allowed from seeing other employees claim and 4-call limit stops it from continuous running 
 
 4.If Gemini fails, the system retries automatically and displays an error message if it still cannot connect. I tested it using uv run check.py to ensure it doesn't crash.
 
 5.FinnacleDesk uses fictional employee data and training rules stores API keys securely in .env and prevents employee impersonation through system-provided IDs
 Mod 3a:- The model gets only the required employee claim details to answer queries and this is used  to protect privacy.
 
-6.The system uses vector search, sets, and exponential backoff for searching rules, checking IDs, and handling API failures. It also uses graphs, state machines, and hashing for secure and controlled operations.
+6.The system uses vector search, sets, and exponential backoff for searching rules, checking IDs, and handling API failures. It also uses graphs, state machines, and hashing for secure and controlled operations.  
+  
+mod 3b: Uses  LangGraph StateGraph to manage the AI agent steps and a pattern-matching algorithm to check employee ID and for security.
 
-7.The meal limit query was completed quickly at a very low cost. LangSmith showed that most of the response time was spent on Gemini generation, while handbook search took less time.
+7.The meal limit query was completed quickly at a very low cost. LangSmith showed that most of the response time was spent on Gemini generation, while handbook search took less time.  
+ 
+Mod 3a: Answer costs very little because tool mainly fetches data without extra AI calls.
+Mod 3b: Each answer takes 2–3 AI calls, so it costs a few tokens and seconds.
 
 8.Mod 2:-built a Finance help desk using Python and Gemini that answers employee questions by searching the company handbook with RAG  
- Mod 3a- Build an expense claims tool using Python and MCP.
+ Mod 3a- Build an expense claims tool using Python and MCP.  
+mod 3b- build a Desk using Python, Gemini, MCP tools and LangGraph.

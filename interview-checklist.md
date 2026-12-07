@@ -47,7 +47,9 @@ Mod 3b: It separates guard, AI agent, tools, and handler so each part has one re
   
 Mod 3b: The agent is not allowed from seeing other employees claim and 4-call limit stops it from continuous running  
   
-Mod 4:  The agent is not allowed to approve claims or make financial decisions on its own.Agent checks all the rules and sends unclear claim to manager .
+Mod 4:  The agent is not allowed to approve claims or make financial decisions on its own.Agent checks all the rules and sends unclear claim to manager .  
+  
+Mod 5: The agent cannot  change approval links or record a decision twice this is done using HMAC signature.
 
 4.If Gemini fails, the system retries automatically and displays an error message if it still cannot connect. I tested it using uv run check.py to ensure it doesn't crash.
 
@@ -59,6 +61,8 @@ Mod 3a:- The model gets only the required employee claim details to answer queri
 mod 3b: Uses  LangGraph StateGraph to manage the AI agent steps and a pattern-matching algorithm to check employee ID and for security.  
   
 Mod 4: It uses a set of vendor and date pairs to check duplicate claims and each duplicate check takes one lookup.
+  
+Mod 5: The system uses a state machine to manage claim status and a conditional Sql Update  to ensure only the first valid decision is recorded.
 
 7.The meal limit query was completed quickly at a very low cost. LangSmith showed that most of the response time was spent on Gemini generation, while handbook search took less time.  
  
@@ -75,4 +79,4 @@ Mod 4: The cost is very less but it  depends on the number of tokens used and th
 mod 3b- build a Desk using Python, Gemini, MCP tools and LangGraph.
   
 Mod 4: Build the feature that reads receipts and checks claims using Python rules and tested for safe approval .
-
+Mod 5: Build  manager approval feature  where claims are approved or rejected by the manager to ensure security.

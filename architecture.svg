@@ -1,0 +1,403 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 1800" font-family="Arial, sans-serif">
+  <!-- Title -->
+  <text x="700" y="40" font-size="32" font-weight="bold" text-anchor="middle" fill="#2c3e50">
+    FinnacleDesk Architecture
+  </text>
+  <text x="700" y="70" font-size="16" text-anchor="middle" fill="#7f8c8d">
+    AI-Powered Finance Help Desk System
+  </text>
+
+  <!-- Legend -->
+  <g transform="translate(50, 90)">
+    <text font-size="14" font-weight="bold" fill="#2c3e50">Legend:</text>
+    <rect x="0" y="10" width="20" height="15" fill="#3498db" stroke="#2980b9" stroke-width="2"/>
+    <text x="25" y="22" font-size="12" fill="#2c3e50">External Service</text>
+    
+    <rect x="150" y="10" width="20" height="15" fill="#2ecc71" stroke="#27ae60" stroke-width="2"/>
+    <text x="175" y="22" font-size="12" fill="#2c3e50">API Layer</text>
+    
+    <rect x="280" y="10" width="20" height="15" fill="#e74c3c" stroke="#c0392b" stroke-width="2"/>
+    <text x="305" y="22" font-size="12" fill="#2c3e50">Business Logic</text>
+    
+    <rect x="430" y="10" width="20" height="15" fill="#f39c12" stroke="#d68910" stroke-width="2"/>
+    <text x="455" y="22" font-size="12" fill="#2c3e50">AI Components</text>
+    
+    <rect x="580" y="10" width="20" height="15" fill="#9b59b6" stroke="#8e44ad" stroke-width="2"/>
+    <text x="605" y="22" font-size="12" fill="#2c3e50">Data Layer</text>
+  </g>
+
+  <!-- Layer 1: External Services -->
+  <g id="external-services">
+    <rect x="50" y="150" width="1300" height="80" fill="#ecf0f1" stroke="#bdc3c7" stroke-width="2" rx="5"/>
+    <text x="700" y="175" font-size="16" font-weight="bold" text-anchor="middle" fill="#2c3e50">External Services</text>
+    
+    <rect x="100" y="185" width="180" height="35" fill="#3498db" stroke="#2980b9" stroke-width="2" rx="3"/>
+    <text x="190" y="207" font-size="12" text-anchor="middle" fill="white" font-weight="bold">Google Gemini</text>
+    <text x="190" y="220" font-size="10" text-anchor="middle" fill="white">AI • Vision • Embeddings</text>
+    
+    <rect x="310" y="185" width="180" height="35" fill="#3498db" stroke="#2980b9" stroke-width="2" rx="3"/>
+    <text x="400" y="207" font-size="12" text-anchor="middle" fill="white" font-weight="bold">LangSmith</text>
+    <text x="400" y="220" font-size="10" text-anchor="middle" fill="white">Tracing & Observability</text>
+    
+    <rect x="520" y="185" width="180" height="35" fill="#3498db" stroke="#2980b9" stroke-width="2" rx="3"/>
+    <text x="610" y="207" font-size="12" text-anchor="middle" fill="white" font-weight="bold">Email Service</text>
+    <text x="610" y="220" font-size="10" text-anchor="middle" fill="white">Manager Notifications</text>
+  </g>
+
+  <!-- Layer 2: Web Interface -->
+  <g id="web-interface">
+    <rect x="50" y="270" width="1300" height="100" fill="#ecf0f1" stroke="#bdc3c7" stroke-width="2" rx="5"/>
+    <text x="700" y="295" font-size="16" font-weight="bold" text-anchor="middle" fill="#2c3e50">Web Interface (FastAPI)</text>
+    
+    <rect x="100" y="305" width="250" height="50" fill="#2ecc71" stroke="#27ae60" stroke-width="2" rx="3"/>
+    <text x="225" y="325" font-size="13" text-anchor="middle" fill="white" font-weight="bold">Chat UI</text>
+    <text x="225" y="340" font-size="10" text-anchor="middle" fill="white">index.html • Markdown render</text>
+    <text x="225" y="352" font-size="10" text-anchor="middle" fill="white">Message history • File upload</text>
+    
+    <rect x="380" y="305" width="250" height="50" fill="#2ecc71" stroke="#27ae60" stroke-width="2" rx="3"/>
+    <text x="505" y="325" font-size="13" text-anchor="middle" fill="white" font-weight="bold">API Routes (main.py)</text>
+    <text x="505" y="340" font-size="10" text-anchor="middle" fill="white">POST /api/chat</text>
+    <text x="505" y="352" font-size="10" text-anchor="middle" fill="white">GET /api/employees</text>
+    
+    <rect x="660" y="305" width="250" height="50" fill="#2ecc71" stroke="#27ae60" stroke-width="2" rx="3"/>
+    <text x="785" y="325" font-size="13" text-anchor="middle" fill="white" font-weight="bold">Manager Pages</text>
+    <text x="785" y="340" font-size="10" text-anchor="middle" fill="white">approval_pages.py</text>
+    <text x="785" y="352" font-size="10" text-anchor="middle" fill="white">Approve / Reject links</text>
+  </g>
+
+  <!-- Layer 3: Message Handler -->
+  <g id="message-handler">
+    <rect x="50" y="410" width="1300" height="90" fill="#ecf0f1" stroke="#bdc3c7" stroke-width="2" rx="5"/>
+    <text x="700" y="435" font-size="16" font-weight="bold" text-anchor="middle" fill="#2c3e50">Message Handler (handler.py)</text>
+    
+    <rect x="150" y="445" width="180" height="45" fill="#e74c3c" stroke="#c0392b" stroke-width="2" rx="3"/>
+    <text x="240" y="463" font-size="12" text-anchor="middle" fill="white" font-weight="bold">Employee Check</text>
+    <text x="240" y="477" font-size="10" text-anchor="middle" fill="white">Verify from CSV</text>
+    <text x="240" y="488" font-size="10" text-anchor="middle" fill="white">data/employees.csv</text>
+    
+    <rect x="360" y="445" width="180" height="45" fill="#e74c3c" stroke="#c0392b" stroke-width="2" rx="3"/>
+    <text x="450" y="463" font-size="12" text-anchor="middle" fill="white" font-weight="bold">Guard Module</text>
+    <text x="450" y="477" font-size="10" text-anchor="middle" fill="white">Refusal rules</text>
+    <text x="450" y="488" font-size="10" text-anchor="middle" fill="white">Privacy check</text>
+    
+    <rect x="570" y="445" width="180" height="45" fill="#e74c3c" stroke="#c0392b" stroke-width="2" rx="3"/>
+    <text x="660" y="463" font-size="12" text-anchor="middle" fill="white" font-weight="bold">Flow Router</text>
+    <text x="660" y="477" font-size="10" text-anchor="middle" fill="white">Receipt → receipt_flow</text>
+    <text x="660" y="488" font-size="10" text-anchor="middle" fill="white">Question → agent</text>
+    
+    <rect x="780" y="445" width="180" height="45" fill="#e74c3c" stroke="#c0392b" stroke-width="2" rx="3"/>
+    <text x="870" y="463" font-size="12" text-anchor="middle" fill="white" font-weight="bold">Citation Builder</text>
+    <text x="870" y="477" font-size="10" text-anchor="middle" fill="white">Extract sources</text>
+    <text x="870" y="488" font-size="10" text-anchor="middle" fill="white">Confidence scoring</text>
+  </g>
+
+  <!-- Layer 4: Core Processing (3 columns) -->
+  <g id="core-processing">
+    <!-- Left: Receipt Flow -->
+    <rect x="50" y="540" width="380" height="180" fill="#ecf0f1" stroke="#bdc3c7" stroke-width="2" rx="5"/>
+    <text x="240" y="565" font-size="15" font-weight="bold" text-anchor="middle" fill="#2c3e50">Receipt Processing</text>
+    
+    <rect x="80" y="575" width="320" height="50" fill="#f39c12" stroke="#d68910" stroke-width="2" rx="3"/>
+    <text x="240" y="593" font-size="12" text-anchor="middle" fill="white" font-weight="bold">Receipt Reader</text>
+    <text x="240" y="607" font-size="10" text-anchor="middle" fill="white">Gemini Vision OCR</text>
+    <text x="240" y="619" font-size="10" text-anchor="middle" fill="white">Extract: vendor, date, total, category</text>
+    
+    <rect x="80" y="635" width="320" height="75" fill="#e74c3c" stroke="#c0392b" stroke-width="2" rx="3"/>
+    <text x="240" y="653" font-size="12" text-anchor="middle" fill="white" font-weight="bold">Receipt Flow (receipt_flow.py)</text>
+    <text x="240" y="667" font-size="10" text-anchor="middle" fill="white">• Save waiting claim</text>
+    <text x="240" y="680" font-size="10" text-anchor="middle" fill="white">• Confirm / Correct / Cancel</text>
+    <text x="240" y="693" font-size="10" text-anchor="middle" fill="white">• Interactive confirmation UI</text>
+    <text x="240" y="705" font-size="10" text-anchor="middle" fill="white">• Malicious text detection</text>
+
+    <!-- Middle: AI Agent -->
+    <rect x="460" y="540" width="380" height="180" fill="#ecf0f1" stroke="#bdc3c7" stroke-width="2" rx="5"/>
+    <text x="650" y="565" font-size="15" font-weight="bold" text-anchor="middle" fill="#2c3e50">AI Agent (LangGraph)</text>
+    
+    <rect x="490" y="575" width="320" height="60" fill="#f39c12" stroke="#d68910" stroke-width="2" rx="3"/>
+    <text x="650" y="593" font-size="12" text-anchor="middle" fill="white" font-weight="bold">Agent (agent.py)</text>
+    <text x="650" y="607" font-size="10" text-anchor="middle" fill="white">State machine: model → tools → model</text>
+    <text x="650" y="620" font-size="10" text-anchor="middle" fill="white">Max 4 AI calls per conversation</text>
+    <text x="650" y="632" font-size="10" text-anchor="middle" fill="white">Usage tracking & tracing</text>
+    
+    <rect x="490" y="645" width="320" height="65" fill="#f39c12" stroke="#d68910" stroke-width="2" rx="3"/>
+    <text x="650" y="663" font-size="12" text-anchor="middle" fill="white" font-weight="bold">Model Tools (model_tools.py)</text>
+    <text x="650" y="677" font-size="10" text-anchor="middle" fill="white">Gemini API wrapper</text>
+    <text x="650" y="690" font-size="10" text-anchor="middle" fill="white">Tool call formatting</text>
+    <text x="650" y="702" font-size="10" text-anchor="middle" fill="white">Response parsing</text>
+
+    <!-- Right: Claim Decision -->
+    <rect x="870" y="540" width="380" height="180" fill="#ecf0f1" stroke="#bdc3c7" stroke-width="2" rx="5"/>
+    <text x="1060" y="565" font-size="15" font-weight="bold" text-anchor="middle" fill="#2c3e50">Claim Decision Engine</text>
+    
+    <rect x="900" y="575" width="320" height="60" fill="#e74c3c" stroke="#c0392b" stroke-width="2" rx="3"/>
+    <text x="1060" y="593" font-size="12" text-anchor="middle" fill="white" font-weight="bold">Decision Logic (claim_decision.py)</text>
+    <text x="1060" y="607" font-size="10" text-anchor="middle" fill="white">Load rule card • Check guardrails</text>
+    <text x="1060" y="620" font-size="10" text-anchor="middle" fill="white">Approve / Refuse / Manager Review</text>
+    <text x="1060" y="632" font-size="10" text-anchor="middle" fill="white">Generate audit trail</text>
+    
+    <rect x="900" y="645" width="320" height="65" fill="#e74c3c" stroke="#c0392b" stroke-width="2" rx="3"/>
+    <text x="1060" y="663" font-size="12" text-anchor="middle" fill="white" font-weight="bold">Rules (claim_rules.py)</text>
+    <text x="1060" y="677" font-size="10" text-anchor="middle" fill="white">FIN-001: Meal limits by grade</text>
+    <text x="1060" y="690" font-size="10" text-anchor="middle" fill="white">FIN-003: Max claim age</text>
+    <text x="1060" y="702" font-size="10" text-anchor="middle" fill="white">FIN-008: Duplicate detection</text>
+  </g>
+
+  <!-- Layer 5: MCP Server -->
+  <g id="mcp-server">
+    <rect x="50" y="760" width="1300" height="140" fill="#ecf0f1" stroke="#bdc3c7" stroke-width="2" rx="5"/>
+    <text x="700" y="785" font-size="16" font-weight="bold" text-anchor="middle" fill="#2c3e50">MCP Server (Separate Process)</text>
+    <text x="700" y="805" font-size="12" text-anchor="middle" fill="#7f8c8d">Model Context Protocol • Tool Integration Layer</text>
+    
+    <rect x="100" y="815" width="280" height="70" fill="#f39c12" stroke="#d68910" stroke-width="2" rx="3"/>
+    <text x="240" y="835" font-size="12" text-anchor="middle" fill="white" font-weight="bold">search_handbook</text>
+    <text x="240" y="850" font-size="10" text-anchor="middle" fill="white">• Semantic search with Gemini embeddings</text>
+    <text x="240" y="863" font-size="10" text-anchor="middle" fill="white">• Vector similarity matching</text>
+    <text x="240" y="876" font-size="10" text-anchor="middle" fill="white">• Returns top passages with scores</text>
+    
+    <rect x="410" y="815" width="280" height="70" fill="#f39c12" stroke="#d68910" stroke-width="2" rx="3"/>
+    <text x="550" y="835" font-size="12" text-anchor="middle" fill="white" font-weight="bold">get_my_expense_claims</text>
+    <text x="550" y="850" font-size="10" text-anchor="middle" fill="white">• Query claims by employee_id</text>
+    <text x="550" y="863" font-size="10" text-anchor="middle" fill="white">• Privacy: only own claims</text>
+    <text x="550" y="876" font-size="10" text-anchor="middle" fill="white">• Returns status, amount, date</text>
+    
+    <rect x="720" y="815" width="280" height="70" fill="#f39c12" stroke="#d68910" stroke-width="2" rx="3"/>
+    <text x="860" y="835" font-size="12" text-anchor="middle" fill="white" font-weight="bold">file_expense_claim</text>
+    <text x="860" y="850" font-size="10" text-anchor="middle" fill="white">• Create new claim record</text>
+    <text x="860" y="863" font-size="10" text-anchor="middle" fill="white">• Run decision engine</text>
+    <text x="860" y="876" font-size="10" text-anchor="middle" fill="white">• Returns claim_id and status</text>
+  </g>
+
+  <!-- Layer 6: Data Layer -->
+  <g id="data-layer">
+    <rect x="50" y="940" width="1300" height="140" fill="#ecf0f1" stroke="#bdc3c7" stroke-width="2" rx="5"/>
+    <text x="700" y="965" font-size="16" font-weight="bold" text-anchor="middle" fill="#2c3e50">Data Layer</text>
+    
+    <rect x="80" y="980" width="250" height="85" fill="#9b59b6" stroke="#8e44ad" stroke-width="2" rx="3"/>
+    <text x="205" y="1000" font-size="12" text-anchor="middle" fill="white" font-weight="bold">SQLite Database</text>
+    <text x="205" y="1015" font-size="10" text-anchor="middle" fill="white">data/claims.db</text>
+    <text x="205" y="1030" font-size="10" text-anchor="middle" fill="white">• claims table</text>
+    <text x="205" y="1043" font-size="10" text-anchor="middle" fill="white">• waiting_claims table</text>
+    <text x="205" y="1056" font-size="10" text-anchor="middle" fill="white">• claim_checks table</text>
+    
+    <rect x="360" y="980" width="250" height="85" fill="#9b59b6" stroke="#8e44ad" stroke-width="2" rx="3"/>
+    <text x="485" y="1000" font-size="12" text-anchor="middle" fill="white" font-weight="bold">CSV Files</text>
+    <text x="485" y="1015" font-size="10" text-anchor="middle" fill="white">data/employees.csv</text>
+    <text x="485" y="1030" font-size="10" text-anchor="middle" fill="white">data/rule_card.csv</text>
+    <text x="485" y="1043" font-size="10" text-anchor="middle" fill="white">data/expense_claims.csv</text>
+    <text x="485" y="1056" font-size="10" text-anchor="middle" fill="white">data/approval.key (HMAC)</text>
+    
+    <rect x="640" y="980" width="250" height="85" fill="#9b59b6" stroke="#8e44ad" stroke-width="2" rx="3"/>
+    <text x="765" y="1000" font-size="12" text-anchor="middle" fill="white" font-weight="bold">Handbook</text>
+    <text x="765" y="1015" font-size="10" text-anchor="middle" fill="white">handbook/finance-policy.md</text>
+    <text x="765" y="1030" font-size="10" text-anchor="middle" fill="white">Markdown format</text>
+    <text x="765" y="1043" font-size="10" text-anchor="middle" fill="white">Rules: FIN-001 to FIN-008</text>
+    <text x="765" y="1056" font-size="10" text-anchor="middle" fill="white">HR-017, HR-020</text>
+    
+    <rect x="920" y="980" width="250" height="85" fill="#9b59b6" stroke="#8e44ad" stroke-width="2" rx="3"/>
+    <text x="1045" y="1000" font-size="12" text-anchor="middle" fill="white" font-weight="bold">Vector Index</text>
+    <text x="1045" y="1015" font-size="10" text-anchor="middle" fill="white">handbook/index.json</text>
+    <text x="1045" y="1030" font-size="10" text-anchor="middle" fill="white">Gemini embeddings</text>
+    <text x="1045" y="1043" font-size="10" text-anchor="middle" fill="white">768-dim vectors</text>
+    <text x="1045" y="1056" font-size="10" text-anchor="middle" fill="white">Cosine similarity search</text>
+  </g>
+
+  <!-- Layer 7: Testing & Quality -->
+  <g id="testing-layer">
+    <rect x="50" y="1120" width="1300" height="140" fill="#ecf0f1" stroke="#bdc3c7" stroke-width="2" rx="5"/>
+    <text x="700" y="1145" font-size="16" font-weight="bold" text-anchor="middle" fill="#2c3e50">Testing & Quality Assurance</text>
+    
+    <rect x="80" y="1160" width="230" height="85" fill="#16a085" stroke="#138d75" stroke-width="2" rx="3"/>
+    <text x="195" y="1180" font-size="12" text-anchor="middle" fill="white" font-weight="bold">Unit Tests</text>
+    <text x="195" y="1195" font-size="10" text-anchor="middle" fill="white">tests/test_*.py</text>
+    <text x="195" y="1208" font-size="10" text-anchor="middle" fill="white">Module-specific tests</text>
+    <text x="195" y="1221" font-size="10" text-anchor="middle" fill="white">Function-level validation</text>
+    <text x="195" y="1234" font-size="10" text-anchor="middle" fill="white">Mock external dependencies</text>
+    
+    <rect x="340" y="1160" width="230" height="85" fill="#16a085" stroke="#138d75" stroke-width="2" rx="3"/>
+    <text x="455" y="1180" font-size="12" text-anchor="middle" fill="white" font-weight="bold">Eval Suite</text>
+    <text x="455" y="1195" font-size="10" text-anchor="middle" fill="white">evals/scenarios.yaml</text>
+    <text x="455" y="1208" font-size="10" text-anchor="middle" fill="white">14 end-to-end scenarios</text>
+    <text x="455" y="1221" font-size="10" text-anchor="middle" fill="white">Hallucination tracking</text>
+    <text x="455" y="1234" font-size="10" text-anchor="middle" fill="white">Cost & latency metrics</text>
+    
+    <rect x="600" y="1160" width="230" height="85" fill="#16a085" stroke="#138d75" stroke-width="2" rx="3"/>
+    <text x="715" y="1180" font-size="12" text-anchor="middle" fill="white" font-weight="bold">Model Mode</text>
+    <text x="715" y="1195" font-size="10" text-anchor="middle" fill="white">model_mode.py</text>
+    <text x="715" y="1208" font-size="10" text-anchor="middle" fill="white">Live / Record / Replay</text>
+    <text x="715" y="1221" font-size="10" text-anchor="middle" fill="white">Deterministic testing</text>
+    <text x="715" y="1234" font-size="10" text-anchor="middle" fill="white">Zero API cost in CI</text>
+    
+    <rect x="860" y="1160" width="230" height="85" fill="#16a085" stroke="#138d75" stroke-width="2" rx="3"/>
+    <text x="975" y="1180" font-size="12" text-anchor="middle" fill="white" font-weight="bold">CI/CD</text>
+    <text x="975" y="1195" font-size="10" text-anchor="middle" fill="white">.github/workflows/evals.yml</text>
+    <text x="975" y="1208" font-size="10" text-anchor="middle" fill="white">Run on every push</text>
+    <text x="975" y="1221" font-size="10" text-anchor="middle" fill="white">Replay mode (no secrets)</text>
+    <text x="975" y="1234" font-size="10" text-anchor="middle" fill="white">Coverage reporting</text>
+  </g>
+
+  <!-- Data Flow Arrows -->
+  <defs>
+    <marker id="arrowhead" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <polygon points="0 0, 10 3, 0 6" fill="#34495e" />
+    </marker>
+  </defs>
+
+  <!-- Vertical flow arrows -->
+  <line x1="700" y1="230" x2="700" y2="270" stroke="#34495e" stroke-width="3" marker-end="url(#arrowhead)"/>
+  <line x1="700" y1="370" x2="700" y2="410" stroke="#34495e" stroke-width="3" marker-end="url(#arrowhead)"/>
+  <line x1="240" y1="500" x2="240" y2="540" stroke="#34495e" stroke-width="3" marker-end="url(#arrowhead)"/>
+  <line x1="650" y1="500" x2="650" y2="540" stroke="#34495e" stroke-width="3" marker-end="url(#arrowhead)"/>
+  <line x1="1060" y1="500" x2="1060" y2="540" stroke="#34495e" stroke-width="3" marker-end="url(#arrowhead)"/>
+  <line x1="700" y1="720" x2="700" y2="760" stroke="#34495e" stroke-width="3" marker-end="url(#arrowhead)"/>
+  <line x1="700" y1="900" x2="700" y2="940" stroke="#34495e" stroke-width="3" marker-end="url(#arrowhead)"/>
+
+  <!-- Bidirectional arrow between AI Agent and MCP -->
+  <line x1="650" y1="720" x2="650" y2="760" stroke="#f39c12" stroke-width="3" marker-end="url(#arrowhead)"/>
+  <line x1="750" y1="760" x2="750" y2="720" stroke="#f39c12" stroke-width="3" marker-end="url(#arrowhead)"/>
+  <text x="700" y="745" font-size="11" text-anchor="middle" fill="#f39c12" font-weight="bold">MCP Session</text>
+
+  <!-- Connection to external Gemini -->
+  <line x1="190" y1="220" x2="190" y2="150" stroke="#3498db" stroke-width="2" stroke-dasharray="5,5" marker-end="url(#arrowhead)"/>
+  <line x1="650" y1="575" x2="400" y2="220" stroke="#3498db" stroke-width="2" stroke-dasharray="5,5" marker-end="url(#arrowhead)"/>
+  <text x="420" y="380" font-size="10" fill="#3498db" font-weight="bold">AI Calls</text>
+
+  <!-- Key Workflows Box -->
+  <g id="workflows">
+    <rect x="50" y="1300" width="1300" height="230" fill="#ecf0f1" stroke="#bdc3c7" stroke-width="2" rx="5"/>
+    <text x="700" y="1325" font-size="16" font-weight="bold" text-anchor="middle" fill="#2c3e50">Key Workflows</text>
+    
+    <!-- Q&A Workflow -->
+    <g transform="translate(80, 1340)">
+      <text x="0" y="0" font-size="13" font-weight="bold" fill="#2c3e50">1. Q&A Workflow</text>
+      <rect x="0" y="10" width="100" height="30" fill="#3498db" stroke="#2980b9" rx="3"/>
+      <text x="50" y="28" font-size="10" text-anchor="middle" fill="white">User Question</text>
+      
+      <line x1="100" y1="25" x2="130" y2="25" stroke="#34495e" stroke-width="2" marker-end="url(#arrowhead)"/>
+      
+      <rect x="130" y="10" width="90" height="30" fill="#e74c3c" stroke="#c0392b" rx="3"/>
+      <text x="175" y="28" font-size="10" text-anchor="middle" fill="white">Guard Check</text>
+      
+      <line x1="220" y1="25" x2="250" y2="25" stroke="#34495e" stroke-width="2" marker-end="url(#arrowhead)"/>
+      
+      <rect x="250" y="10" width="90" height="30" fill="#f39c12" stroke="#d68910" rx="3"/>
+      <text x="295" y="28" font-size="10" text-anchor="middle" fill="white">AI Agent</text>
+      
+      <line x1="340" y1="25" x2="370" y2="25" stroke="#34495e" stroke-width="2" marker-end="url(#arrowhead)"/>
+      
+      <rect x="370" y="10" width="100" height="30" fill="#f39c12" stroke="#d68910" rx="3"/>
+      <text x="420" y="23" font-size="9" text-anchor="middle" fill="white">search_handbook</text>
+      <text x="420" y="34" font-size="8" text-anchor="middle" fill="white">(MCP)</text>
+      
+      <line x1="470" y1="25" x2="500" y2="25" stroke="#34495e" stroke-width="2" marker-end="url(#arrowhead)"/>
+      
+      <rect x="500" y="10" width="90" height="30" fill="#2ecc71" stroke="#27ae60" rx="3"/>
+      <text x="545" y="28" font-size="10" text-anchor="middle" fill="white">Response</text>
+    </g>
+    
+    <!-- Receipt Workflow -->
+    <g transform="translate(80, 1420)">
+      <text x="0" y="0" font-size="13" font-weight="bold" fill="#2c3e50">2. Receipt Workflow</text>
+      <rect x="0" y="10" width="90" height="30" fill="#3498db" stroke="#2980b9" rx="3"/>
+      <text x="45" y="28" font-size="10" text-anchor="middle" fill="white">Photo Upload</text>
+      
+      <line x1="90" y1="25" x2="120" y2="25" stroke="#34495e" stroke-width="2" marker-end="url(#arrowhead)"/>
+      
+      <rect x="120" y="10" width="100" height="30" fill="#f39c12" stroke="#d68910" rx="3"/>
+      <text x="170" y="23" font-size="9" text-anchor="middle" fill="white">Gemini Vision</text>
+      <text x="170" y="34" font-size="8" text-anchor="middle" fill="white">OCR</text>
+      
+      <line x1="220" y1="25" x2="250" y2="25" stroke="#34495e" stroke-width="2" marker-end="url(#arrowhead)"/>
+      
+      <rect x="250" y="10" width="80" height="30" fill="#e74c3c" stroke="#c0392b" rx="3"/>
+      <text x="290" y="28" font-size="10" text-anchor="middle" fill="white">Confirm</text>
+      
+      <line x1="330" y1="25" x2="360" y2="25" stroke="#34495e" stroke-width="2" marker-end="url(#arrowhead)"/>
+      
+      <rect x="360" y="10" width="80" height="30" fill="#e74c3c" stroke="#c0392b" rx="3"/>
+      <text x="400" y="28" font-size="10" text-anchor="middle" fill="white">Validate</text>
+      
+      <line x1="440" y1="25" x2="470" y2="25" stroke="#34495e" stroke-width="2" marker-end="url(#arrowhead)"/>
+      
+      <rect x="470" y="10" width="120" height="30" fill="#2ecc71" stroke="#27ae60" rx="3"/>
+      <text x="530" y="23" font-size="9" text-anchor="middle" fill="white">Approve / Refuse /</text>
+      <text x="530" y="34" font-size="9" text-anchor="middle" fill="white">Manager Review</text>
+    </g>
+    
+    <!-- Manager Workflow -->
+    <g transform="translate(700, 1340)">
+      <text x="0" y="0" font-size="13" font-weight="bold" fill="#2c3e50">3. Manager Approval</text>
+      <rect x="0" y="10" width="100" height="30" fill="#e74c3c" stroke="#c0392b" rx="3"/>
+      <text x="50" y="28" font-size="10" text-anchor="middle" fill="white">Claim Flagged</text>
+      
+      <line x1="100" y1="25" x2="130" y2="25" stroke="#34495e" stroke-width="2" marker-end="url(#arrowhead)"/>
+      
+      <rect x="130" y="10" width="100" height="30" fill="#2ecc71" stroke="#27ae60" rx="3"/>
+      <text x="180" y="23" font-size="9" text-anchor="middle" fill="white">Generate Links</text>
+      <text x="180" y="34" font-size="8" text-anchor="middle" fill="white">(HMAC signed)</text>
+      
+      <line x1="230" y1="25" x2="260" y2="25" stroke="#34495e" stroke-width="2" marker-end="url(#arrowhead)"/>
+      
+      <rect x="260" y="10" width="100" height="30" fill="#3498db" stroke="#2980b9" rx="3"/>
+      <text x="310" y="28" font-size="10" text-anchor="middle" fill="white">Email Manager</text>
+      
+      <line x1="360" y1="25" x2="390" y2="25" stroke="#34495e" stroke-width="2" marker-end="url(#arrowhead)"/>
+      
+      <rect x="390" y="10" width="100" height="30" fill="#2ecc71" stroke="#27ae60" rx="3"/>
+      <text x="440" y="28" font-size="10" text-anchor="middle" fill="white">Click Link</text>
+      
+      <line x1="490" y1="25" x2="520" y2="25" stroke="#34495e" stroke-width="2" marker-end="url(#arrowhead)"/>
+      
+      <rect x="520" y="10" width="90" height="30" fill="#9b59b6" stroke="#8e44ad" rx="3"/>
+      <text x="565" y="28" font-size="10" text-anchor="middle" fill="white">Update DB</text>
+    </g>
+    
+    <!-- Testing Workflow -->
+    <g transform="translate(700, 1420)">
+      <text x="0" y="0" font-size="13" font-weight="bold" fill="#2c3e50">4. Testing (Replay Mode)</text>
+      <rect x="0" y="10" width="90" height="30" fill="#16a085" stroke="#138d75" rx="3"/>
+      <text x="45" y="28" font-size="10" text-anchor="middle" fill="white">Test Case</text>
+      
+      <line x1="90" y1="25" x2="120" y2="25" stroke="#34495e" stroke-width="2" marker-end="url(#arrowhead)"/>
+      
+      <rect x="120" y="10" width="90" height="30" fill="#f39c12" stroke="#d68910" rx="3"/>
+      <text x="165" y="23" font-size="9" text-anchor="middle" fill="white">Load</text>
+      <text x="165" y="34" font-size="8" text-anchor="middle" fill="white">Recording</text>
+      
+      <line x1="210" y1="25" x2="240" y2="25" stroke="#34495e" stroke-width="2" marker-end="url(#arrowhead)"/>
+      
+      <rect x="240" y="10" width="90" height="30" fill="#e74c3c" stroke="#c0392b" rx="3"/>
+      <text x="285" y="28" font-size="10" text-anchor="middle" fill="white">Run Logic</text>
+      
+      <line x1="330" y1="25" x2="360" y2="25" stroke="#34495e" stroke-width="2" marker-end="url(#arrowhead)"/>
+      
+      <rect x="360" y="10" width="80" height="30" fill="#16a085" stroke="#138d75" rx="3"/>
+      <text x="400" y="28" font-size="10" text-anchor="middle" fill="white">Verify</text>
+      
+      <line x1="440" y1="25" x2="470" y2="25" stroke="#34495e" stroke-width="2" marker-end="url(#arrowhead)"/>
+      
+      <rect x="470" y="10" width="120" height="30" fill="#2ecc71" stroke="#27ae60" rx="3"/>
+      <text x="530" y="28" font-size="10" text-anchor="middle" fill="white">PASS / FAIL</text>
+    </g>
+  </g>
+
+  <!-- Footer -->
+  <text x="700" y="1575" font-size="14" text-anchor="middle" fill="#2c3e50" font-weight="bold">
+    Security: Employee isolation • Malicious text detection • HMAC-signed approvals • Off-topic refusal
+  </text>
+  <text x="700" y="1600" font-size="14" text-anchor="middle" fill="#2c3e50" font-weight="bold">
+    Quality: 14 eval scenarios • Record/Replay testing • Zero hallucinations • Full audit trails
+  </text>
+  
+  <text x="700" y="1650" font-size="12" text-anchor="middle" fill="#7f8c8d">
+    Built with: Google Gemini • LangGraph • FastAPI • Model Context Protocol • LangSmith
+  </text>
+  
+  <text x="700" y="1680" font-size="11" text-anchor="middle" fill="#95a5a6">
+    FinnacleDesk Architecture v1.0 • G.U.I.D.E. AI-SDP Training Project • DeployProAI © 2026
+  </text>
+  
+  <text x="700" y="1710" font-size="10" text-anchor="middle" fill="#bdc3c7">
+    "Proving AI systems work, one test at a time."
+  </text>
+</svg>

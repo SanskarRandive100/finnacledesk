@@ -409,31 +409,5 @@ This project follows the G.U.I.D.E. AI-Software Development Practice workflow:
 4. **Deliver** - Implement with tests and verification
 5. **Evaluate** - Check against requirements, commit with audit trail
 
-See `guide-docs/` for complete documentation of each module's development.
 
----
 
-## 📄 License
-
-This project is part of a training course. All rights reserved by DeployProAI.
-
----
-
-## 🙏 Acknowledgments
-
-Built with:
-- **Google Gemini** - AI, Vision, and Embeddings
-- **LangGraph** - Agent orchestration
-- **FastAPI** - Web framework
-- **Model Context Protocol** - Tool integration
-- **LangSmith** - Observability and tracing
-
----
-
-## 📞 Support
-
-For questions or issues related to this training project, contact your course instructor.
-
----
-
-**FinnacleDesk** - Proving AI systems work, one test at a time. 🚀

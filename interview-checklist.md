@@ -41,7 +41,10 @@ Mod 3a:- It separates chat interface, MCP server, tools, and data files so every
   
 Mod 3b: It separates guard, AI agent, tools, and handler so each part has one responsibility making the system secure.
 
+Mod 6: It separates the AI agent, tools, business rules, database, and evaluation system.
+
 2.The system displays only valid rule IDs from the handbook and removes fake citations. Tests confirm that non-existing rules like FIN-099 are never shown as sources.
+Mod 6: we done automated evals and tests to check the AI answers against expected results we measure task success, cost, and latency to make thiing work properly
 
 3.Mod 3a:- the agent is not allowed to access data of other employee and this is done by using employee id.  
   
@@ -70,8 +73,10 @@ Mod 3a: Answer costs very little because tool mainly fetches data without extra 
 
 Mod 3b: Each answer takes 2–3 AI calls, so it costs a few tokens and seconds.
   
-Mod 4: The cost is very less but it  depends on the number of tokens used and the model.
-
+Mod 4: The cost is very less but it  depends on the number of tokens used and the model.  
+  
+Mod 6: Each answer takes around 2–3 AI calls and a few seconds to generate. We track token usage, response time, and cost in LangSmith to monitor performance and keep expenses low.
+Every  ews
 8.Mod 2:-built a Finance help desk using Python and Gemini that answers employee questions by searching the company handbook with RAG
   
  Mod 3a- Build an expense claims tool using Python and MCP.
@@ -80,3 +85,5 @@ mod 3b- build a Desk using Python, Gemini, MCP tools and LangGraph.
   
 Mod 4: Build the feature that reads receipts and checks claims using Python rules and tested for safe approval .
 Mod 5: Build  manager approval feature  where claims are approved or rejected by the manager to ensure security.
+  
+Mod 6: Build AI powered finance help desk added tools and business rules and tested the system using evals to make sure it gives correct answers
